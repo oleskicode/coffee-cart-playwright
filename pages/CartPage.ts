@@ -10,7 +10,7 @@ export class CartPage {
     this.topBar = new TopBar(page);
   }
 
-  async open() {
+  async goto() {
     await this.topBar.goToCart();
   }
 }

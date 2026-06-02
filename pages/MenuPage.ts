@@ -20,4 +20,14 @@ export class MenuPage {
     await expect(this.page).toHaveTitle(/Coffee cart/i);
     await expect(this.checkoutTotal).toBeVisible();
   }
+
+  async verifyMenuPageElementsOnStart() {
+    await Promise.all([
+      expect(this.page).toHaveTitle(/Coffee cart/i),
+      expect(this.page.locator('[data-test="checkout"]')).toBeVisible(),
+      expect(this.page.locator('[data-test="checkout"]')).toContainText(
+        "Total: $0.00",
+      ),
+    ]);
+  }
 }

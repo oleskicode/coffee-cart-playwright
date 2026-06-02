@@ -1,8 +1,12 @@
 import { test, expect } from "@playwright/test";
+import { MenuPage } from "../pages/MenuPage";
 
-test("has title", async ({ page }) => {
-  await page.goto("/");
+test("Clean state - has title and initial elements", async ({ page }) => {
+  const menuPage = new MenuPage(page);
+
+  // Open Menu Page
+  await menuPage.goto();
 
   // Expect a title "to contain" a substring.
-  await expect(page).toHaveTitle(/Coffee cart/i);
+  await menuPage.verifyMenuPageElementsOnStart();
 });
